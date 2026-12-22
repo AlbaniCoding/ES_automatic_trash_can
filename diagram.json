@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 17.54,
+      "left": 13.3,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -113.7, "left": -253.7, "attrs": {} },
+    { "type": "wokwi-hc-sr04", "id": "ultrasonic2", "top": -113.7, "left": -13.7, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": -69.2, "left": 240, "attrs": {} },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 235.5,
+      "left": -156.3,
+      "rotate": 270,
+      "attrs": { "volume": "0.1" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 299.2,
+      "left": 61.8,
+      "rotate": 180,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 235.2,
+      "left": 47.45,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ultrasonic2:VCC", "esp:5V", "red", [ "v0", "h-96" ] ],
+    [ "esp:5V", "ultrasonic1:VCC", "red", [ "v-9.45", "h-153.6" ] ],
+    [ "esp:GND.1", "ultrasonic1:GND", "black", [ "v-19.05", "h-172.8" ] ],
+    [ "esp:GND.1", "ultrasonic2:GND", "black", [ "v-19.05", "h67.2" ] ],
+    [ "servo1:GND", "esp:GND.1", "black", [ "h-19.2", "v76.8", "h-201.6" ] ],
+    [ "servo1:V+", "esp:5V", "red", [ "h0" ] ],
+    [ "ultrasonic2:TRIG", "esp:32", "green", [ "v48", "h28.4" ] ],
+    [ "ultrasonic2:ECHO", "esp:34", "green", [ "v38.4", "h28" ] ],
+    [ "esp:25", "servo1:PWM", "green", [ "v-28.65", "h9.6" ] ],
+    [ "ultrasonic1:TRIG", "esp:27", "green", [ "v67.2", "h220.4" ] ],
+    [ "ultrasonic1:ECHO", "esp:26", "green", [ "v57.6", "h220" ] ],
+    [ "esp:GND.3", "led1:C", "black", [ "v0" ] ],
+    [ "led1:A", "r1:2", "red", [ "v0" ] ],
+    [ "r1:1", "esp:19", "red", [ "h0" ] ],
+    [ "esp:GND.3", "bz1:1", "black", [ "v0" ] ],
+    [ "bz1:2", "esp:18", "red", [ "h0" ] ]
+  ],
+  "dependencies": {}
+}
